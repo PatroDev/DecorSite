@@ -91,7 +91,7 @@ const Home = () => {
             <div className="relative">
               <div className="absolute inset-0 bg-gradient-to-br from-pink-600/20 to-yellow-400/20 rounded-3xl transform rotate-3"></div>
               <img
-                src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=600"
+                src="/img-reception.png" //https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=600
                 alt="Beautiful interior decoration"
                 className="relative rounded-3xl shadow-2xl w-full h-[500px] object-cover"
               />
