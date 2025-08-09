@@ -1,11 +1,12 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ChevronDown, ShoppingCart, Phone } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isServicesOpen, setIsServicesOpen] = useState(false);
+  const [isServicesOpen, setIsServicesOpen] = useState<boolean>(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
   const { items } = useCart();
 
@@ -18,6 +19,17 @@ const Header = () => {
   ];
 
   const cartItemCount = items.reduce((total, item) => total + item.quantity, 0);
+
+  // Fermer si clic en dehors
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsServicesOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   return (
     <header className="bg-gradient-to-br from-pink-600/95 via-white to-yellow-500 shadow-lg sticky top-0 z-50">
@@ -47,10 +59,11 @@ const Header = () => {
             </Link>
             
             {/* Services Dropdown */}
-            <div className="relative">
+            <div className="relative" ref={dropdownRef}>
               <button
+                onClick={() => setIsServicesOpen((prev) => !prev)}
                 onMouseEnter={() => setIsServicesOpen(true)}
-                onMouseLeave={() => setIsServicesOpen(false)}
+                // onMouseLeave={() => setIsServicesOpen(false)}
                 className="flex items-center space-x-1 font-medium text-gray-700 hover:text-pink-600 transition-colors"
               >
                 <span>Prestations</span>
@@ -60,7 +73,7 @@ const Header = () => {
                 <div
                   className="absolute top-full left-0 mt-2 w-64 bg-white rounded-lg shadow-lg border border-gray-100 py-2"
                   onMouseEnter={() => setIsServicesOpen(true)}
-                  onMouseLeave={() => setIsServicesOpen(false)}
+                  // onMouseLeave={() => setIsServicesOpen(false)}
                 >
                   {services.map((service) => (
                     <Link
